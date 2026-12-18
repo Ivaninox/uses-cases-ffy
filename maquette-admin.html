@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Prototype admin Use Cases</title>
+<meta name="claude:search" content="Prototype cliquable de la section Use Cases de l'admin FFY : liste des cas avec chiffre mis en avant et complétude, puis création d'un cas sur une seule page avec aide par champ, chiffres typés, mise à la une, aperçu et publication bloquée tant que le minimum manque. Modes clair et sombre.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Work+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;min-width:0}
+body{margin:0;font-family:'Work Sans',sans-serif}
+button,input,select,textarea{font:inherit;color:inherit}
+button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:2px solid #60EED2;outline-offset:2px}
+.side{flex:0 0 232px}
+@media (max-width:1000px){.side{flex-basis:64px}.side .lbl{display:none}.panel{position:static!important}}
+@media (max-width:760px){.side{display:none}main{padding:16px!important}.chiffre{grid-template-columns:1fr 1fr!important}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<div id="app"></div>
+<script>
+{
+const blank = () => ({ nom:'', secteur:'', logo:false, villes:'', annee:'', objectif:'', objection:'', disp:[], hook:'', titre:'', contexte:'', probleme:'', cible:'', solution:'', chiffres:[{v:'',l:'',t:'Résultat'}], hero:0, photos:0, video:'', tq:'', tn:'', tf:'', une:false });
+const demo = () => ({ nom:'Bagelstein', secteur:'Restauration', logo:true, villes:'Boulogne-Billancourt', annee:'', objectif:'Lancement / ouverture', objection:'Le flyer, ça ne marche plus', disp:['Flying Hand'],
+  hook:'Personne ne connaissait le restaurant. Un mois plus tard, les commandes avaient bondi de 35 %.',
+  titre:'+35 % de commandes en un mois pour l’ouverture de Bagelstein à Boulogne',
+  contexte:'Fondée en 2011, Bagelstein compte 90 restaurants. À Boulogne-Billancourt, la marque ouvrait un point de vente dans un quartier qui ne la connaissait pas.',
+  probleme:'Comment remplir un nouveau restaurant dès le premier mois ?', cible:'Salariés des bureaux voisins et habitants du quartier',
+  solution:'À l’heure du déjeuner, quand les salariés choisissent où manger\nDu lundi au samedi, pour devenir un repère du quartier\nDeux supports, deux offres',
+  chiffres:[{v:'+35 %',l:'de commandes sur le mois de l’opération',t:'Résultat'},{v:'500',l:'flyers remis chaque jour',t:'Volume'},{v:'48 h',l:'de présence chaque mois',t:'Volume'}], hero:0, photos:3,
+  tq:'Grâce à FFY, nous avons connu une augmentation de 35 % au niveau des ventes du restaurant.', tn:'', tf:'', video:'', une:false });
+let S = { theme:'dark', screen:'list', tab:'all', todo:false, res:false, tip:'', tried:false, entNote:false, f: blank() };
+try { const th = localStorage.getItem('ffy-admin-theme'); if (th === 'light' || th === 'dark') S.theme = th; } catch (e) {}
+const app = document.getElementById('app');
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const rowsAll = [
+  {n:'Bagelstein',sec:'Restauration',kpi:'+35 %',type:'Résultat',disp:'Flying Hand',c:86,miss:'Manque : année, signature',st:'Publié',demo:true,une:true},
+  {n:'Pokawa',sec:'Restauration',kpi:'+15 %',type:'Résultat',disp:'Box, Hand, Store',c:79,miss:'Manque : année, signature, objection',st:'Publié'},
+  {n:'Vitamin Well',sec:'Sport',kpi:'+2 000',type:'Résultat',disp:'Flying Event',c:100,miss:'Complet',st:'Publié'},
+  {n:'Cergy Ma Ville',sec:'Institution publique',kpi:'99,8 %',type:'Qualité',disp:'Flying Box',c:93,miss:'Manque : signature',st:'Publié'},
+  {n:'Deezer',sec:'Musique',kpi:'4 000',type:'Volume',disp:'Flying Hand',c:57,miss:'Manque : contexte, cible, photos',st:'Publié'},
+  {n:'Sans nom',sec:'Non renseigné',kpi:'Aucun',type:'',disp:'Aucun',c:0,miss:'Brouillon vide',st:'Brouillon'}
+];
+const dispAll = ['Flying Hand','Flying Box','Flying Event','Flying Bike','Flying Wall','Flying Store'];
+const legs = ['Distribution à l’heure du déjeuner','Les deux offres de lancement','La tenue aux couleurs de la marque',''];
+
+function view() {
+  const f = S.f, dark = S.theme === 'dark';
+  const t = dark ? { bg:'#2B2F33', fg:'#ECEEF0', side:'#23272A', muted:'#353A3F', mutedFg:'#A3AAB0', border:'#50565C', input:'#23272A', primary:'#ECEEF0', primaryFg:'#2B2F33', ok:'#33CA50', okBg:'rgba(51,202,80,.15)', warn:'#F5B94A', warnBg:'rgba(245,185,74,.15)', mapLine:'#454B50', mapRiver:'#35505C', mapBg:'#1F2326', photo:'#4A5056' }
+                 : { bg:'#FFFFFF', fg:'#23272A', side:'#FAFAFA', muted:'#F4F4F5', mutedFg:'#64646D', border:'#E4E4E7', input:'#FFFFFF', primary:'#23272A', primaryFg:'#FFFFFF', ok:'#1E7F34', okBg:'#E3F6E7', warn:'#8A5A00', warnBg:'#FFF1D6', mapLine:'#FFFFFF', mapRiver:'#C5DCE3', mapBg:'#E7E9E5', photo:'#DCDFDB' };
+  const line = '1px solid ' + t.border;
+  const btn = 'border-radius:10px;padding:9px 14px;font-size:14px;font-weight:700;cursor:pointer;';
+  const input = `width:100%;padding:9px 11px;border-radius:10px;border:1px solid ${t.border};background:${t.input};color:${t.fg};font-size:16px;font-weight:500;resize:vertical`;
+  const ghost = btn + `border:1px solid ${t.border};background:transparent;color:${t.fg}`;
+  const chip = on => btn + `border-radius:99px;padding:6px 12px;font-size:13px;border:1px solid ${on ? t.fg : t.border};background:${on ? t.fg : 'transparent'};color:${on ? t.bg : t.fg}`;
+  const sec = `background:${t.bg};border:1px solid ${t.border};border-radius:12px;padding:18px;display:flex;flex-direction:column;gap:14px`;
+  const h2 = 'margin:0;font-size:16px;font-weight:700';
+  const lab = 'display:flex;flex-direction:column;gap:6px;font-size:13px;font-weight:700';
+  const qBtn = `width:24px;height:24px;border-radius:50%;border:1px solid ${t.border};background:${t.muted};color:${t.fg};font-size:12px;font-weight:800;cursor:pointer;padding:0`;
+  const tip = `font-size:13px;font-weight:500;line-height:1.55;border-radius:10px;padding:12px 14px;background:${t.muted};border-left:3px solid #60EED2`;
+  const opt = (list, cur) => list.map(o => `<option value="${esc(o.v ?? o)}"${(o.v ?? o) === cur ? ' selected' : ''}>${esc(o.l ?? o)}</option>`).join('');
+
+  const req = [['Nom du client', !!f.nom], ['Secteur', !!f.secteur], ['Logo', f.logo], ['Ville(s)', !!f.villes], ['Année', !!f.annee], ['Dispositif', f.disp.length > 0], ['Objectif', !!f.objectif],
+    ['Hook', !!f.hook], ['Titre', !!f.titre], ['Contexte', !!f.contexte], ['Problème', !!f.probleme], ['Cible', !!f.cible], ['Solution', !!f.solution],
+    ['Au moins un chiffre', f.chiffres.some(c => c.v && c.l)], ['Photo de couverture', f.photos > 0]];
+  const done = req.filter(r => r[1]).length, pct = Math.round(done / req.length * 100), complete = done === req.length;
+  const reco = [['Témoignage signé', !!(f.tq && f.tn)], ['3 photos ou plus', f.photos >= 3], ['Objection traitée', !!f.objection]];
+  const hasRes = f.chiffres.some(c => c.v && c.l && c.t === 'Résultat');
+  const uneConds = [['Un chiffre de type Résultat', hasRes], ['Fiche complète (100 %)', complete], ['3 photos ou plus', f.photos >= 3]];
+  const uneOk = uneConds.every(c => c[1]), uneOn = f.une && uneOk;
+  const hero = f.chiffres[f.hero] || { v:'', l:'', t:'Résultat' };
+
+  const side = `<aside class="side" aria-label="Menu" style="background:${t.side};border-right:${line};padding:20px 12px;display:flex;flex-direction:column;gap:2px;min-height:100vh">
+<div style="padding:0 8px 14px"><svg role="img" aria-label="Flying For You" viewBox="0 0 87 70" fill="none" style="display:block;height:46px;width:auto"><path fill="#00FFDA" d="M72.542 40.289c-1.117.363-2.31.363-3.458.584-.895.174-1.918.396-2.639.97-.346.274-.556.693-.417 1.127.157.492.958.283.799-.214-.007-.019-.027-.115-.019-.053.01.066.007-.034.002-.05.01.052.005.068.005-.004s-.023.029.003-.012q.025-.04.052-.08c.03-.047-.05.055-.012.014l.03-.032q.038-.038.08-.075l.036-.032c.08-.07-.041.027.011-.008.344-.235.637-.34 1.021-.461.423-.134.855-.235 1.291-.318q.308-.058.618-.107l.136-.019.057-.008c.064-.01-.067.008-.004 0q.113-.014.226-.026c.81-.086 1.627-.168 2.404-.422.502-.164.287-.94-.222-.774"/><path fill="#00FFDA" d="M75.132 23.889c-.782 2.392-.623 4.924-.395 7.387.117 1.249.249 2.497.285 3.752.03 1.007 0 2.027-.306 2.998-.15.477-.373.948-.703 1.333-.388.455-.895.767-1.466.961-.21.072-.352.275-.29.495.056.198.298.354.51.281 1.104-.376 1.979-1.099 2.466-2.138.45-.956.602-2.014.625-3.056.056-2.547-.446-5.07-.48-7.614-.02-1.417.11-2.83.553-4.186.162-.493-.638-.705-.8-.213"/><path fill="currentColor" d="M40.32 26.344c1.925 0 3.395 1.667 3.095 3.512l-.06.366c-.24 1.476-1.552 2.564-3.095 2.564-1.926 0-3.396-1.668-3.096-3.512l.06-.366c.242-1.477 1.554-2.564 3.095-2.564M36.965 34.297h6.345l-4.246 26.158H32.72z"/><path stroke="#00FFDA" stroke-miterlimit="10" stroke-width=".815" d="M85.308 12.933c.934-5.765-1.98-10.998-6.507-11.688-4.528-.69-8.956 3.425-9.89 9.19-.935 5.766 1.978 11 6.507 11.689 4.528.69 8.956-3.425 9.89-9.19Z"/><path fill="#00FFDA" d="m75.928 22.047-2.02 1.42a.312.312 0 0 0 .116.562l2.456.563c.258.06.479-.193.374-.43z"/><path fill="currentColor" d="M3.39 39.49H1.895l.849-5.173h1.496l.698-4.303c.898-5.463 2.693-5.85 9.573-5.85l-.848 5.174c-2.095 0-2.294.192-2.493 1.402l-.598 3.578h1.596l-.848 5.174H9.723l-3.44 20.933H0zM15.661 24.164h6.332L16.06 60.422H9.727zM15.258 69.997l.848-5.172c3.49 0 3.99-.725 4.19-3.964l.648-26.54h6.682L25.48 52.11h.298l3.641-17.79h6.682l-8.528 28.425c-1.695 5.414-3.192 7.25-12.316 7.25M48.168 60.408l3.291-20.207c.2-1.016 0-1.451-.548-1.451-.549 0-.998.532-1.147 1.644l-3.291 20.014H40.14l4.288-26.105h4.987l.3 2.707h.199c1.097-2.175 2.842-3.432 4.686-3.432 2.693 0 3.84 2.707 3.041 7.542L54.5 60.41h-6.332zM71.713 51.098c-.797 4.834-3.79 7.541-8.377 7.541H61.89c-.648 0-.948.193-.997.629-.1.483.149.628.697.628h3.79c2.942 0 4.637 1.547 4.089 4.786C68.869 68.26 66.177 70 61.289 70h-.35c-4.238 0-6.43-1.16-6.083-3.239.249-1.595 1.795-2.271 5.086-2.32l.05-.192c-3.041-.049-4.438-.92-4.138-2.804.3-1.692 1.795-2.949 4.138-3.336v-.193c-2.244-.967-3.142-3.335-2.594-6.817l1.497-9.089c.697-4.35 3.241-7.058 6.83-7.397 1.448-.193 1.845-.628 1.996-1.499l.298-1.934h5.337l-.15 1.015c-.199 1.257-.797 2.32-4.138 2.32l-.05.193c3.391.58 4.838 3.143 4.188 7.3zM60.345 64.973c-.05.484.199.677.948.677h2.144c.748 0 1.048-.193 1.097-.677.1-.483-.149-.724-.898-.724h-2.095c-.749-.002-1.097.24-1.196.724m6.082-25.284c-.599 0-.898.387-1.048 1.402l-1.794 10.926c-.2 1.015 0 1.45.598 1.45s.898-.387 1.097-1.45l1.795-10.926c.15-1.015-.048-1.402-.648-1.402"/><path stroke="#00FFDA" stroke-miterlimit="10" stroke-width=".652" d="M66.258 42.82c.013.124.74 2.426 2.55 3.268 1.787.832 4.024-.042 4.67-1.266.264-.496.135-1.346-.495-1.449"/><path fill="currentColor" d="M33.388 65.953v-2.557h-.459v-.611h.46v-.502q0-.36.191-.552.194-.192.552-.192.189 0 .348.037.16.037.31.118v.57a2 2 0 0 0-.242-.084.9.9 0 0 0-.211-.027q-.13 0-.192.062-.062.06-.062.201v.369h.706v.61h-.706v2.558zm3.12.075q-.663 0-1.045-.444-.381-.443-.381-1.212 0-.51.173-.883.174-.372.493-.574.322-.204.76-.204.44 0 .759.201.32.2.493.574.174.372.174.883t-.174.883q-.174.373-.493.574a1.4 1.4 0 0 1-.76.202m0-.66q.344 0 .536-.264.192-.263.192-.735 0-.474-.195-.738a.62.62 0 0 0-.533-.263.63.63 0 0 0-.537.266q-.192.264-.192.738 0 .468.192.732a.63.63 0 0 0 .537.263m2.192.585v-3.168h.695v.366a.73.73 0 0 1 .279-.323.77.77 0 0 1 .415-.117q.32 0 .54.207l-.097.642a.8.8 0 0 0-.235-.133.8.8 0 0 0-.26-.04.58.58 0 0 0-.565.38 1.1 1.1 0 0 0-.077.435v1.751zm4.432 1.203.48-1.265-1.18-3.106h.71l.722 1.953a2 2 0 0 1 .099.304q.025-.081.05-.155l.05-.15.728-1.952h.716l-1.662 4.37zm4.244-1.129q-.663 0-1.045-.443t-.381-1.212q0-.51.173-.883.174-.372.493-.574.322-.204.76-.204.44 0 .76.201.318.2.492.574.174.372.174.883t-.174.883q-.174.373-.493.574a1.4 1.4 0 0 1-.76.202m0-.66q.344 0 .536-.263t.192-.735q0-.474-.195-.738a.62.62 0 0 0-.533-.263.63.63 0 0 0-.537.266q-.192.264-.192.738 0 .468.192.732.196.263.537.263m3.335.66q-.549 0-.837-.334-.288-.335-.288-.98v-1.928h.694v1.792q0 .403.149.598.151.192.456.192.33 0 .492-.192.162-.195.162-.586v-1.804h.697v3.168h-.697v-.297a.9.9 0 0 1-.354.278 1.1 1.1 0 0 1-.474.094"/></svg></div>
+<div class="lbl" style="font-weight:700;font-size:15px;padding:0 8px 16px;border-bottom:${line}">Hello Ivan</div>
+${['Production|◎ Campagnes|⌖ Carte en temps réel','Sales|▤ Entreprises'].map(g => { const [h, ...it] = g.split('|'); return `<div class="lbl" style="font-size:12px;font-weight:600;padding:16px 8px 6px;color:${t.mutedFg}">${h}</div>` + it.map(i => `<div style="padding:8px;font-size:14px;font-weight:600">${i.slice(0,1)} <span class="lbl">${i.slice(2)}</span></div>`).join(''); }).join('')}
+<div class="lbl" style="font-size:12px;font-weight:600;padding:16px 8px 6px;color:${t.mutedFg}">Marketing</div>
+<button type="button" data-act="list" aria-current="page" style="${btn}text-align:left;border:none;background:${t.fg};color:${t.bg};padding:9px 8px">✦ <span class="lbl">Use Cases</span></button>
+<div style="padding:8px;font-size:14px;font-weight:600">▨ <span class="lbl">Galerie photo</span></div>
+<div role="group" aria-label="Thème" style="margin-top:auto;display:flex;gap:4px;background:${t.muted};border-radius:12px;padding:4px">
+<button type="button" data-act="theme" data-arg="light" aria-pressed="${!dark}" aria-label="Mode clair" style="${btn}flex:1;border:none;background:${dark ? 'transparent' : t.bg};color:${t.fg}">☀</button>
+<button type="button" data-act="theme" data-arg="dark" aria-pressed="${dark}" aria-label="Mode sombre" style="${btn}flex:1;border:none;background:${dark ? t.bg : 'transparent'};color:${t.fg}">☾</button>
+</div></aside>`;
+
+  let mainHtml = '';
+  if (S.screen === 'list') {
+    const rows = rowsAll.filter(r => (S.tab === 'all' || (S.tab === 'pub' ? r.st === 'Publié' : r.st === 'Brouillon')) && (!S.todo || r.c < 100) && (!S.res || r.type === 'Résultat'));
+    mainHtml = `<div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-start;gap:16px">
+<div><h1 style="margin:0;font-size:24px;font-weight:700">Use Cases</h1><p style="margin:4px 0 0;font-size:13px;font-style:italic;color:${t.mutedFg}">87 use cases · 81 publiés · 6 brouillons</p></div>
+<button type="button" data-act="new" style="${btn}border:1px solid ${t.primary};background:${t.primary};color:${t.primaryFg}">+ Ajouter un use case</button></div>
+<div role="tablist" style="display:flex;gap:4px;margin-top:22px;border-bottom:${line};overflow-x:auto">
+${[['all','Tous (87)'],['pub','Publiés (81)'],['draft','Brouillons (6)']].map(([id, l]) => `<button type="button" role="tab" data-act="tab" data-arg="${id}" aria-selected="${S.tab === id}" style="${btn}border:none;border-bottom:2px solid ${S.tab === id ? t.fg : 'transparent'};border-radius:0;background:none;color:${S.tab === id ? t.fg : t.mutedFg};white-space:nowrap">${l}</button>`).join('')}</div>
+<div style="margin-top:16px;border:${line};border-radius:12px;overflow:hidden;background:${t.bg}">
+<div style="display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;padding:14px 16px;border-bottom:${line}">
+<div style="display:flex;gap:8px;flex-wrap:wrap"><button type="button" data-act="todo" aria-pressed="${S.todo}" style="${chip(S.todo)}">À compléter</button><button type="button" data-act="res" aria-pressed="${S.res}" style="${chip(S.res)}">Avec résultat business</button></div>
+<label style="display:flex;align-items:center;gap:8px;font-size:13px">Rechercher<input id="q" type="search" placeholder="Client, ville, secteur…" style="${input};width:220px"></label></div>
+<div style="overflow-x:auto"><table style="width:100%;border-collapse:collapse;font-size:14px;min-width:860px">
+<thead><tr style="text-align:left;color:${t.mutedFg};font-size:13px"><th style="padding:12px 16px;font-weight:600">Client</th><th style="padding:12px 8px;font-weight:600">Chiffre mis en avant</th><th style="padding:12px 8px;font-weight:600">Secteur</th><th style="padding:12px 8px;font-weight:600">Dispositifs</th><th style="padding:12px 8px;font-weight:600">Complétude</th><th style="padding:12px 8px;font-weight:600">État</th><th style="padding:12px 16px"><span style="position:absolute;left:-9999px">Actions</span></th></tr></thead>
+<tbody>${rows.map((r, i) => `<tr style="border-top:${line}">
+<td style="padding:12px 16px"><div style="display:flex;align-items:center;gap:12px"><span aria-hidden="true" style="width:34px;height:34px;border-radius:8px;flex:none;background:${r.c ? '#8E969B' : t.muted}"></span><strong style="text-transform:uppercase">${r.n}</strong>${r.une ? `<span style="font-size:10px;font-weight:800;font-style:italic;text-transform:uppercase;background:#23272A;color:#60EED2;border-radius:5px;padding:3px 6px">À la une</span>` : ''}</div></td>
+<td style="padding:12px 8px"><span style="font-weight:700">${r.kpi}</span> ${r.type ? `<span style="font-size:11px;font-weight:700;border-radius:6px;padding:3px 7px;${r.type === 'Résultat' ? 'background:#60EED2;color:#23272A' : `background:${t.muted};color:${t.fg}`}">${r.type}</span>` : ''}</td>
+<td style="padding:12px 8px;text-transform:uppercase;font-size:13px">${r.sec}</td><td style="padding:12px 8px;font-size:13px">${r.disp}</td>
+<td style="padding:12px 8px;min-width:170px"><div style="display:flex;align-items:center;gap:8px"><span style="flex:1;height:6px;border-radius:99px;background:${t.muted};overflow:hidden;display:block"><span style="display:block;height:100%;width:${r.c}%;background:${r.c === 100 ? t.ok : '#60EED2'}"></span></span><span style="font-weight:700;font-size:13px">${r.c} %</span></div><div style="font-size:12px;color:${t.mutedFg};margin-top:4px">${r.miss}</div></td>
+<td style="padding:12px 8px"><span style="font-size:12px;font-weight:700;border-radius:6px;padding:3px 8px;${r.st === 'Publié' ? `color:${t.ok};background:${t.okBg}` : `color:${t.warn};background:${t.warnBg}`}">● ${r.st}</span></td>
+<td style="padding:12px 16px;text-align:right"><button type="button" data-act="open" data-arg="${rowsAll.indexOf(r)}" style="${ghost}">Modifier</button></td></tr>`).join('')}</tbody></table></div>
+<div style="display:flex;flex-wrap:wrap;gap:8px;justify-content:space-between;padding:12px 16px;border-top:${line};font-size:13px;color:${t.mutedFg}"><span>Nombre par page : 25 · pourcentages d’exemple</span><span>87 résultats · Page 1 sur 4</span></div></div>`;
+  } else {
+    const field = (k, ph = '') => `<input data-f="${k}" value="${esc(f[k])}" placeholder="${esc(ph)}" style="${input}">`;
+    const area = (k, rows) => `<textarea data-f="${k}" rows="${rows}" style="${input}">${esc(f[k])}</textarea>`;
+    mainHtml = `<div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:12px">
+<div style="display:flex;align-items:center;gap:12px;flex-wrap:wrap"><button type="button" data-act="list" style="${ghost}">← Use Cases</button><h1 style="margin:0;font-size:22px;font-weight:700">${esc(f.nom || 'Nouveau use case')}</h1><span style="font-size:12px;font-weight:700;border-radius:6px;padding:3px 8px;color:${t.warn};background:${t.warnBg}">● Brouillon</span></div>
+<div style="display:flex;gap:8px;flex-wrap:wrap"><button type="button" data-act="demo" style="${ghost}">Remplir l’exemple Bagelstein</button><button type="button" style="${btn}border:1px solid ${t.border};background:${t.muted};color:${t.fg}">Enregistrer le brouillon</button>
+<button type="button" data-act="publish" aria-disabled="${!complete}" style="${btn}border:1px solid ${complete ? '#60EED2' : t.border};background:${complete ? '#60EED2' : t.muted};color:${complete ? '#23272A' : t.mutedFg};cursor:${complete ? 'pointer' : 'not-allowed'}">Publier</button></div></div>
+${S.tried ? `<p role="status" style="margin:12px 0 0;font-size:13px;font-weight:600;border-radius:10px;padding:10px 12px;${complete ? `color:${t.ok};background:${t.okBg}` : `color:${t.warn};background:${t.warnBg}`}">${complete ? 'Prêt à publier : le cas apparaîtra sur /use-cases/.' : 'Publication impossible : il manque ' + (req.length - done) + ' élément(s) obligatoire(s). Voir la complétude à droite.'}</p>` : ''}
+<div style="display:flex;flex-wrap:wrap;gap:24px;margin-top:20px;align-items:flex-start">
+<div style="flex:999 1 520px;display:flex;flex-direction:column;gap:16px">
+
+<section style="${sec}"><h2 style="${h2}">1. Client</h2>
+<label style="${lab}">Entreprise de l’ERP<select data-act-change="ent" style="${input}">${opt([{v:'',l:'Choisir une entreprise…'},{v:'bagelstein',l:'Bagelstein'},{v:'pokawa',l:'Pokawa'},{v:'deezer',l:'Deezer'},{v:'none',l:'Aucune entreprise (saisie libre)'}], S.ent || '')}</select></label>
+${S.entNote ? `<p style="margin:0;font-size:12px;color:${t.mutedFg}">Nom, logo et secteur préremplis depuis l’entreprise. Vous pouvez les modifier ici sans changer la fiche entreprise.</p>` : ''}
+<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px">
+<label style="${lab}">Nom affiché${field('nom')}</label>
+<label style="${lab}">Secteur<select data-f="secteur" style="${input}">${opt([{v:'',l:'Choisir…'},'Restauration','Institution publique','E-commerce','Sport','Musique'], f.secteur)}</select></label>
+<div style="${lab}">Logo<div style="display:flex;align-items:center;gap:10px"><span aria-hidden="true" style="width:40px;height:40px;border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:10px;font-weight:800;background:${f.logo ? '#fff' : t.muted};color:#23272A;border:${line}">${f.logo ? 'LOGO' : ''}</span><button type="button" data-act="logo" style="${ghost}">${f.logo ? 'Remplacer' : 'Importer'}</button></div></div></div>
+<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px">
+<label style="${lab}">Ville(s)${field('villes', 'Ex. Boulogne-Billancourt')}</label>
+<label style="${lab}">Année${field('annee', 'Ex. 2025')}</label>
+<label style="${lab}">Objectif<select data-f="objectif" style="${input}">${opt([{v:'',l:'Choisir…'},'Acquisition client','Visibilité','Lancement / ouverture','Information des habitants'], f.objectif)}</select></label></div>
+<div style="${lab}">Dispositifs<div style="display:flex;flex-wrap:wrap;gap:6px">${dispAll.map(d => `<button type="button" data-act="disp" data-arg="${d}" aria-pressed="${f.disp.includes(d)}" style="${chip(f.disp.includes(d))}">${d}</button>`).join('')}</div></div></section>
+
+<section style="${sec}"><h2 style="${h2}">2. Accroche</h2>
+<div style="${lab}"><span style="display:flex;align-items:center;gap:8px">Hook <button type="button" data-act="tip" data-arg="hook" aria-expanded="${S.tip === 'hook'}" aria-label="Aide pour le hook" style="${qBtn}">?</button><span style="margin-left:auto;font-weight:500;color:${f.hook.length > 140 ? t.warn : t.mutedFg}">${f.hook.length} / 140</span></span>
+${S.tip === 'hook' ? `<div role="note" style="${tip}"><strong>Pourquoi lire ce cas ?</strong><br>Bon : « Personne ne connaissait le restaurant. Un mois plus tard, +35 % de commandes. »<br>À éviter : « Une belle campagne de street marketing ».<br>Six formules : avant / après, petit effort gros résultat, paradoxe, question du prospect, preuve de fiabilité, parole du client.</div>` : ''}
+${area('hook', 2)}</div>
+<div style="${lab}"><span style="display:flex;align-items:center;gap:8px">Titre <button type="button" data-act="tip" data-arg="titre" aria-expanded="${S.tip === 'titre'}" aria-label="Aide pour le titre" style="${qBtn}">?</button><span style="margin-left:auto;font-weight:500;color:${t.mutedFg}">${f.titre.length} / 90</span></span>
+${S.tip === 'titre' ? `<div role="note" style="${tip}"><strong>Quel résultat, pour qui ?</strong><br>Bon : « +35 % de commandes en un mois pour l’ouverture de Bagelstein à Boulogne ».<br>À éviter : « Cas client Bagelstein ».</div>` : ''}
+${field('titre')}</div></section>
+
+<section style="${sec}"><h2 style="${h2}">3. L’histoire</h2>
+<label style="${lab}">Contexte <span style="font-weight:500;color:${t.mutedFg}">Est-ce que le prospect se reconnaît ? Nommez la situation : ouverture, lancement, marché public.</span>${area('contexte', 3)}</label>
+<label style="${lab}">Problème du client <span style="font-weight:500;color:${t.mutedFg}">Dit comme le client le dirait.</span>${field('probleme')}</label>
+<label style="${lab}">Cible${field('cible')}</label>
+<label style="${lab}">Solution <span style="font-weight:500;color:${t.mutedFg}">Un point par ligne, avec son pourquoi.</span>${area('solution', 4)}</label>
+<label style="${lab}">Objection traitée<select data-f="objection" style="${input}">${opt([{v:'',l:'Aucune'},'Le flyer, ça ne marche plus','On ne peut pas mesurer les résultats','Vous ne couvrez pas ma ville','C’est cher pour ce que c’est','Mon secteur est particulier'], f.objection)}</select></label></section>
+
+<section style="${sec}"><h2 style="${h2}">4. Chiffres</h2>
+<p style="margin:0;font-size:13px;color:${t.mutedFg}">Le chiffre mis en avant apparaît sur la carte et en haut du cas. Par défaut : un résultat, sinon une preuve de qualité, sinon un volume.</p>
+${f.chiffres.map((c, i) => `<div class="chiffre" style="display:grid;grid-template-columns:110px minmax(0,1fr) 140px auto;gap:8px;align-items:end">
+<label style="${lab}">Valeur<input data-c="${i}:v" value="${esc(c.v)}" placeholder="+35 %" style="${input}"></label>
+<label style="${lab}">Libellé<input data-c="${i}:l" value="${esc(c.l)}" placeholder="de commandes sur le mois" style="${input}"></label>
+<label style="${lab}">Type<select data-c="${i}:t" style="${input}">${opt(['Résultat','Qualité','Volume'], c.t)}</select></label>
+<button type="button" data-act="hero" data-arg="${i}" aria-pressed="${f.hero === i}" style="${btn}padding:9px 10px;font-size:12px;border:1px solid ${f.hero === i ? '#60EED2' : t.border};background:${f.hero === i ? '#60EED2' : 'transparent'};color:${f.hero === i ? '#23272A' : t.mutedFg}">★ En avant</button></div>`).join('')}
+${f.chiffres.length < 3 ? `<button type="button" data-act="addc" style="${btn}align-self:flex-start;border:1px dashed ${t.border};background:transparent;color:${t.fg}">+ Ajouter un chiffre (${3 - f.chiffres.length} restant(s))</button>` : ''}</section>
+
+<section style="${sec}"><h2 style="${h2}">5. Médias et témoignage</h2>
+<div style="display:flex;flex-wrap:wrap;gap:10px;align-items:stretch">
+${Array.from({ length: f.photos }, (_, i) => `<div style="display:flex;flex-direction:column;gap:6px;width:150px"><span aria-hidden="true" style="display:block;width:150px;height:100px;border-radius:10px;background:${t.photo}"></span><input aria-label="Légende de la photo ${i + 1}" placeholder="Légende" value="${esc(legs[i] || '')}" style="${input};padding:6px 8px;font-size:13px"></div>`).join('')}
+<button type="button" data-act="photo" style="${btn}width:150px;min-height:130px;border:1.5px dashed ${t.border};background:transparent;color:${t.fg};font-size:13px">+ Ajouter des photos<br><span style="font-size:12px;font-weight:500">La galerie se masque sous 3 photos</span></button></div>
+${f.villes ? `<div style="display:flex;flex-direction:column;gap:6px;border-radius:10px;padding:10px;background:${t.mapBg}"><svg viewBox="0 0 300 110" width="100%" height="110" aria-hidden="true"><g stroke="${t.mapLine}" stroke-width="3" fill="none"><path d="M0 30H300M0 70H300M60 0V110M140 0V110M220 0V110"/></g><path d="M-10 100 C60 80 90 20 170 25 S260 40 310 10" fill="none" stroke="${t.mapRiver}" stroke-width="12"/><circle cx="140" cy="70" r="7" fill="#60EED2" stroke="#23272A" stroke-width="2"/></svg><span style="font-size:12px;font-weight:600">Carte générée : ${esc(f.villes)}</span></div>` : ''}
+<label style="${lab}">Vidéo <span style="font-weight:500;color:${t.mutedFg}">Facultatif. Lien YouTube ou Vimeo ; la section vidéo est masquée sur le site si le champ est vide.</span>${field('video', 'https://www.youtube.com/watch?v=…')}</label>
+<label style="${lab}">Témoignage${area('tq', 2)}</label>
+<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px"><label style="${lab}">Nom${field('tn')}</label><label style="${lab}">Fonction${field('tf')}</label></div></section>
+
+<section style="${sec}"><h2 style="${h2}">6. Mise en avant</h2>
+<div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px">
+<div style="display:flex;flex-direction:column;gap:4px;font-size:13px"><strong style="font-size:14px">À la une sur /use-cases/</strong><span style="color:${t.mutedFg}">Un seul cas à la fois : cocher celui-ci retire le cas actuellement à la une.</span></div>
+<button type="button" role="switch" data-act="une" aria-checked="${uneOn}" aria-disabled="${!uneOk}" style="${btn}flex:none;border:1px solid ${uneOn ? '#60EED2' : t.border};background:${uneOn ? '#60EED2' : (uneOk ? 'transparent' : t.muted)};color:${uneOn ? '#23272A' : (uneOk ? t.fg : t.mutedFg)};cursor:${uneOk ? 'pointer' : 'not-allowed'}">${uneOn ? '★ À la une' : (uneOk ? 'Mettre à la une' : 'Conditions non remplies')}</button></div>
+<ul style="list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:6px;font-size:13px">${uneConds.map(([l, ok]) => `<li style="display:flex;gap:8px;color:${ok ? t.ok : t.mutedFg}"><span aria-hidden="true">${ok ? '✓' : '○'}</span> ${l}</li>`).join('')}</ul>
+<p style="margin:0;font-size:12px;color:${t.mutedFg}">Si aucun cas n’est coché, le site met en avant le plus récent qui remplit ces conditions.</p></section>
+</div>
+
+<aside class="panel" aria-label="Aperçu et complétude" style="flex:1 1 300px;position:sticky;top:20px;display:flex;flex-direction:column;gap:16px">
+<div style="${sec}"><div style="display:flex;justify-content:space-between;align-items:center"><h2 style="${h2}">Complétude</h2><strong style="font-size:20px">${pct} %</strong></div>
+<span style="display:block;height:8px;border-radius:99px;background:${t.muted};overflow:hidden"><span style="display:block;height:100%;width:${pct}%;background:${complete ? t.ok : '#60EED2'}"></span></span>
+<ul style="list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:6px;font-size:13px">
+${req.map(([l, ok]) => `<li style="display:flex;gap:8px;${ok ? 'color:' + t.ok : 'color:' + t.fg + ';font-weight:600'}"><span aria-hidden="true">${ok ? '✓' : '○'}</span> ${l}</li>`).join('')}
+${reco.map(([l, ok]) => `<li style="display:flex;gap:8px;color:${ok ? t.ok : t.mutedFg}"><span aria-hidden="true">${ok ? '✓' : '·'}</span> ${l} (recommandé)</li>`).join('')}</ul></div>
+<div style="${sec}"><h2 style="${h2}">Aperçu sur le site</h2>
+<div style="border:1px solid #23272A;border-radius:10px;overflow:hidden;background:#fff;color:#23272A">
+<div style="aspect-ratio:16/9;background:#DCDFDB;position:relative"><span style="position:absolute;top:10px;left:10px;background:#fff;border-radius:6px;padding:4px 8px;font-size:11px;font-weight:800;text-transform:uppercase">${esc(f.nom || 'Client')}</span>${uneOn ? `<span style="position:absolute;top:10px;right:10px;background:#23272A;color:#60EED2;border-radius:6px;padding:4px 8px;font-size:11px;font-weight:800;font-style:italic;text-transform:uppercase">À la une</span>` : ''}</div>
+<div style="padding:14px 16px;display:flex;flex-direction:column;gap:6px">
+<div style="display:flex;align-items:center;gap:8px"><span style="font-size:30px;font-weight:800;letter-spacing:-1px">${esc(hero.v || '+00 %')}</span><span style="font-size:10px;font-weight:800;font-style:italic;text-transform:uppercase;border-radius:5px;padding:3px 7px;${hero.t === 'Résultat' ? 'background:#23272A;color:#60EED2' : 'background:#EEF0EC;color:#23272A'}">${esc(hero.t)}</span></div>
+<div style="font-size:13px;font-weight:600">${esc(hero.l || 'Libellé du chiffre')}</div>
+<p style="margin:4px 0 0;font-size:14px;line-height:1.45">${esc(f.hook || 'Le hook apparaîtra ici.')}</p></div></div></div>
+</aside></div>`;
+  }
+  return `<div style="display:flex;min-height:100vh;background:${t.bg};color:${t.fg}">${side}<main style="flex:999 1 560px;padding:28px 28px 40px">${mainHtml}</main></div>`;
+}
+
+function render() {
+  const a = document.activeElement, key = a && (a.dataset.f ? 'f:' + a.dataset.f : a.dataset.c ? 'c:' + a.dataset.c : a.id ? 'id:' + a.id : null);
+  const s0 = a && a.selectionStart, s1 = a && a.selectionEnd;
+  app.innerHTML = view();
+  if (key) {
+    const [k, v] = [key.slice(0, key.indexOf(':')), key.slice(key.indexOf(':') + 1)];
+    const el = k === 'f' ? app.querySelector(`[data-f="${v}"]`) : k === 'c' ? app.querySelector(`[data-c="${v}"]`) : document.getElementById(v);
+    if (el) { el.focus(); try { if (s0 != null) el.setSelectionRange(s0, s1); } catch (e) {} }
+  }
+}
+const set = p => { S.f = { ...S.f, ...p }; S.tried = false; render(); };
+app.addEventListener('click', e => {
+  const b = e.target.closest('[data-act]'); if (!b) return;
+  const act = b.dataset.act, arg = b.dataset.arg, f = S.f;
+  if (act === 'list') { S.screen = 'list'; render(); }
+  else if (act === 'theme') { S.theme = arg; try { localStorage.setItem('ffy-admin-theme', arg); } catch (er) {} render(); }
+  else if (act === 'tab') { S.tab = arg; render(); }
+  else if (act === 'todo') { S.todo = !S.todo; render(); }
+  else if (act === 'res') { S.res = !S.res; render(); }
+  else if (act === 'new') { S = { ...S, screen:'editor', tried:false, tip:'', entNote:false, ent:'', f: blank() }; render(); window.scrollTo(0, 0); }
+  else if (act === 'open') { const r = rowsAll[+arg]; S = { ...S, screen:'editor', tried:false, tip:'', entNote: !!r.demo, ent: r.demo ? 'bagelstein' : '', f: r.demo ? { ...demo(), une: true } : { ...blank(), nom: r.c ? r.n : '', secteur: r.c ? r.sec : '' } }; render(); window.scrollTo(0, 0); }
+  else if (act === 'demo') { S.ent = 'bagelstein'; S.entNote = true; set(demo()); }
+  else if (act === 'publish') { S.tried = true; render(); }
+  else if (act === 'logo') set({ logo: true });
+  else if (act === 'disp') set({ disp: f.disp.includes(arg) ? f.disp.filter(x => x !== arg) : f.disp.concat([arg]) });
+  else if (act === 'tip') { S.tip = S.tip === arg ? '' : arg; render(); }
+  else if (act === 'hero') set({ hero: +arg });
+  else if (act === 'addc') set({ chiffres: f.chiffres.concat([{ v:'', l:'', t:'Volume' }]) });
+  else if (act === 'photo') set({ photos: Math.min(f.photos + 1, 4) });
+  else if (act === 'une') { const el = b.getAttribute('aria-disabled') === 'true'; if (!el) set({ une: !f.une }); }
+});
+const onField = e => {
+  const el = e.target;
+  if (el.dataset.f) set({ [el.dataset.f]: el.value });
+  else if (el.dataset.c) { const [i, k] = el.dataset.c.split(':'); set({ chiffres: S.f.chiffres.map((x, j) => j === +i ? { ...x, [k]: el.value } : x) }); }
+  else if (el.dataset.actChange === 'ent') {
+    const map = { bagelstein:['Bagelstein','Restauration'], pokawa:['Pokawa','Restauration'], deezer:['Deezer','Musique'] }, m = map[el.value];
+    S.ent = el.value; S.entNote = !!m; set(m ? { nom: m[0], secteur: m[1], logo: true } : {});
+  }
+};
+app.addEventListener('input', e => { if (e.target.tagName !== 'SELECT') onField(e); });
+app.addEventListener('change', e => { if (e.target.tagName === 'SELECT') onField(e); });
+render();
+}
+</script>
+</body>
+</html>

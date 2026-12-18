@@ -1,0 +1,330 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Refonte des cas clients FFY</title>
+<meta name="claude:search" content="Mini-site de présentation du projet de refonte des cas clients de Flying For You : constats, décisions, nouveau parcours de création dans l'ERP, règles des chiffres, guide de rédaction avec formules de hook, plan d'action par étapes, et maquettes cliquables de la page liste, de la fiche cas et de l'admin Use Cases.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Work+Sans:ital,wght@0,400;0,500;0,600;0,700;0,800;1,700;1,800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#FFFFFF,#1C1F22);--ink:light-dark(#23272A,#ECEEF0);--soft:light-dark(#F4F5F3,#2B2F33);--line:light-dark(#23272A,#50565C);--mute:light-dark(#5B6166,#A3AAB0);--block:#23272A;--acc:#60EED2}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:80px;scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 'Work Sans',system-ui,sans-serif;overflow-x:clip}
+a{color:inherit}a:focus-visible,button:focus-visible{outline:3px solid var(--acc);outline-offset:3px}
+.wrap{max-width:1240px;margin:0 auto;padding:0 24px}
+h2{font-size:clamp(26px,3.4vw,40px);line-height:1.1;font-weight:700;margin:0 0 12px;border-left:1px solid var(--line);padding-left:16px}
+.lead{font-size:18px;max-width:68ch;color:var(--mute);margin:0 0 32px}
+section{padding:88px 0 0}
+.scroll{overflow-x:auto}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<style>
+.top{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
+.top .wrap{display:flex;align-items:center;gap:24px;height:64px}
+.logo{flex:none;color:var(--ink);display:block}
+.nav{display:flex;gap:22px;font-size:14px;font-weight:700;white-space:nowrap}
+.nav a{flex:none;text-decoration:none;padding:10px 0}.nav a:hover{text-decoration:underline}
+@media (max-width:900px){.nav{overflow-x:auto;scrollbar-width:none}}
+</style>
+<header class="top"><div class="wrap">
+<a class="logo" href="#top"><svg role="img" aria-label="Flying For You" viewBox="0 0 87 70" fill="none" style="display:block;height:44px;width:auto"><path fill="#00FFDA" d="M72.542 40.289c-1.117.363-2.31.363-3.458.584-.895.174-1.918.396-2.639.97-.346.274-.556.693-.417 1.127.157.492.958.283.799-.214-.007-.019-.027-.115-.019-.053.01.066.007-.034.002-.05.01.052.005.068.005-.004s-.023.029.003-.012q.025-.04.052-.08c.03-.047-.05.055-.012.014l.03-.032q.038-.038.08-.075l.036-.032c.08-.07-.041.027.011-.008.344-.235.637-.34 1.021-.461.423-.134.855-.235 1.291-.318q.308-.058.618-.107l.136-.019.057-.008c.064-.01-.067.008-.004 0q.113-.014.226-.026c.81-.086 1.627-.168 2.404-.422.502-.164.287-.94-.222-.774"/><path fill="#00FFDA" d="M75.132 23.889c-.782 2.392-.623 4.924-.395 7.387.117 1.249.249 2.497.285 3.752.03 1.007 0 2.027-.306 2.998-.15.477-.373.948-.703 1.333-.388.455-.895.767-1.466.961-.21.072-.352.275-.29.495.056.198.298.354.51.281 1.104-.376 1.979-1.099 2.466-2.138.45-.956.602-2.014.625-3.056.056-2.547-.446-5.07-.48-7.614-.02-1.417.11-2.83.553-4.186.162-.493-.638-.705-.8-.213"/><path fill="currentColor" d="M40.32 26.344c1.925 0 3.395 1.667 3.095 3.512l-.06.366c-.24 1.476-1.552 2.564-3.095 2.564-1.926 0-3.396-1.668-3.096-3.512l.06-.366c.242-1.477 1.554-2.564 3.095-2.564M36.965 34.297h6.345l-4.246 26.158H32.72z"/><path stroke="#00FFDA" stroke-miterlimit="10" stroke-width=".815" d="M85.308 12.933c.934-5.765-1.98-10.998-6.507-11.688-4.528-.69-8.956 3.425-9.89 9.19-.935 5.766 1.978 11 6.507 11.689 4.528.69 8.956-3.425 9.89-9.19Z"/><path fill="#00FFDA" d="m75.928 22.047-2.02 1.42a.312.312 0 0 0 .116.562l2.456.563c.258.06.479-.193.374-.43z"/><path fill="currentColor" d="M3.39 39.49H1.895l.849-5.173h1.496l.698-4.303c.898-5.463 2.693-5.85 9.573-5.85l-.848 5.174c-2.095 0-2.294.192-2.493 1.402l-.598 3.578h1.596l-.848 5.174H9.723l-3.44 20.933H0zM15.661 24.164h6.332L16.06 60.422H9.727zM15.258 69.997l.848-5.172c3.49 0 3.99-.725 4.19-3.964l.648-26.54h6.682L25.48 52.11h.298l3.641-17.79h6.682l-8.528 28.425c-1.695 5.414-3.192 7.25-12.316 7.25M48.168 60.408l3.291-20.207c.2-1.016 0-1.451-.548-1.451-.549 0-.998.532-1.147 1.644l-3.291 20.014H40.14l4.288-26.105h4.987l.3 2.707h.199c1.097-2.175 2.842-3.432 4.686-3.432 2.693 0 3.84 2.707 3.041 7.542L54.5 60.41h-6.332zM71.713 51.098c-.797 4.834-3.79 7.541-8.377 7.541H61.89c-.648 0-.948.193-.997.629-.1.483.149.628.697.628h3.79c2.942 0 4.637 1.547 4.089 4.786C68.869 68.26 66.177 70 61.289 70h-.35c-4.238 0-6.43-1.16-6.083-3.239.249-1.595 1.795-2.271 5.086-2.32l.05-.192c-3.041-.049-4.438-.92-4.138-2.804.3-1.692 1.795-2.949 4.138-3.336v-.193c-2.244-.967-3.142-3.335-2.594-6.817l1.497-9.089c.697-4.35 3.241-7.058 6.83-7.397 1.448-.193 1.845-.628 1.996-1.499l.298-1.934h5.337l-.15 1.015c-.199 1.257-.797 2.32-4.138 2.32l-.05.193c3.391.58 4.838 3.143 4.188 7.3zM60.345 64.973c-.05.484.199.677.948.677h2.144c.748 0 1.048-.193 1.097-.677.1-.483-.149-.724-.898-.724h-2.095c-.749-.002-1.097.24-1.196.724m6.082-25.284c-.599 0-.898.387-1.048 1.402l-1.794 10.926c-.2 1.015 0 1.45.598 1.45s.898-.387 1.097-1.45l1.795-10.926c.15-1.015-.048-1.402-.648-1.402"/><path stroke="#00FFDA" stroke-miterlimit="10" stroke-width=".652" d="M66.258 42.82c.013.124.74 2.426 2.55 3.268 1.787.832 4.024-.042 4.67-1.266.264-.496.135-1.346-.495-1.449"/><path fill="currentColor" d="M33.388 65.953v-2.557h-.459v-.611h.46v-.502q0-.36.191-.552.194-.192.552-.192.189 0 .348.037.16.037.31.118v.57a2 2 0 0 0-.242-.084.9.9 0 0 0-.211-.027q-.13 0-.192.062-.062.06-.062.201v.369h.706v.61h-.706v2.558zm3.12.075q-.663 0-1.045-.444-.381-.443-.381-1.212 0-.51.173-.883.174-.372.493-.574.322-.204.76-.204.44 0 .759.201.32.2.493.574.174.372.174.883t-.174.883q-.174.373-.493.574a1.4 1.4 0 0 1-.76.202m0-.66q.344 0 .536-.264.192-.263.192-.735 0-.474-.195-.738a.62.62 0 0 0-.533-.263.63.63 0 0 0-.537.266q-.192.264-.192.738 0 .468.192.732a.63.63 0 0 0 .537.263m2.192.585v-3.168h.695v.366a.73.73 0 0 1 .279-.323.77.77 0 0 1 .415-.117q.32 0 .54.207l-.097.642a.8.8 0 0 0-.235-.133.8.8 0 0 0-.26-.04.58.58 0 0 0-.565.38 1.1 1.1 0 0 0-.077.435v1.751zm4.432 1.203.48-1.265-1.18-3.106h.71l.722 1.953a2 2 0 0 1 .099.304q.025-.081.05-.155l.05-.15.728-1.952h.716l-1.662 4.37zm4.244-1.129q-.663 0-1.045-.443t-.381-1.212q0-.51.173-.883.174-.372.493-.574.322-.204.76-.204.44 0 .76.201.318.2.492.574.174.372.174.883t-.174.883q-.174.373-.493.574a1.4 1.4 0 0 1-.76.202m0-.66q.344 0 .536-.263t.192-.735q0-.474-.195-.738a.62.62 0 0 0-.533-.263.63.63 0 0 0-.537.266q-.192.264-.192.738 0 .468.192.732.196.263.537.263m3.335.66q-.549 0-.837-.334-.288-.335-.288-.98v-1.928h.694v1.792q0 .403.149.598.151.192.456.192.33 0 .492-.192.162-.195.162-.586v-1.804h.697v3.168h-.697v-.297a.9.9 0 0 1-.354.278 1.1 1.1 0 0 1-.474.094"/></svg></a>
+<nav class="nav scroll" aria-label="Sections">
+<a href="#constats">Constats</a><a href="#decisions">Décisions</a><a href="#creation">Création dans l'ERP</a><a href="#chiffres">Chiffres</a><a href="#redaction">Rédaction</a><a href="#plan">Plan d'action</a><a href="#maquettes">Maquettes</a>
+</nav>
+</div></header>
+
+<style>
+.hero{background:var(--block);color:#fff;padding:72px 0 0;overflow:hidden}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:48px;align-items:end}
+.hero h1{font-size:clamp(36px,5.4vw,60px);line-height:1.05;font-weight:700;margin:0}
+.hero p{font-size:18px;line-height:1.6;max-width:52ch;margin:24px 0 0;color:#D5D8D6}
+.tag{display:inline-block;font-size:14px;font-weight:600;margin-bottom:22px}
+.k{margin:28px 0 56px;font-size:clamp(18px,2vw,22px);line-height:1.45;font-weight:800;font-style:italic;text-transform:uppercase;color:var(--acc)}
+.shot{position:relative;align-self:end;height:440px}
+.shot iframe{position:absolute;border:0;background:#fff;border-radius:10px 10px 0 0;box-shadow:0 20px 60px rgba(0,0,0,.45)}
+.shot .d{left:0;bottom:0;width:1280px;height:900px;transform:scale(.44);transform-origin:left bottom}
+.shot .m{right:0;bottom:0;width:390px;height:844px;transform:scale(.5);transform-origin:right bottom;border-radius:28px 28px 0 0;outline:8px solid #111}
+@media (max-width:900px){.hero .wrap{grid-template-columns:1fr}.shot{height:330px}.shot .d{transform:scale(.33)}.shot .m{transform:scale(.38)}}
+</style>
+<div class="hero" id="top"><div class="wrap">
+<div>
+<span class="tag">▣ Projet « Modifs Use Cases » · cadrage de décembre 2026</span>
+<h1>Des cas clients qui aident les sales à vendre, et qui se créent en une page.</h1>
+<p>On refait trois choses ensemble : la page /use-cases/ du site, l'écran de création dans l'ERP, et la façon d'écrire chaque cas. Les 87 cas existants passent au nouveau format.</p>
+<p class="k">1 page de création au lieu de 7 onglets<br>3 chiffres typés par cas<br>1 hook pour donner envie de lire</p>
+</div>
+<div class="shot" aria-hidden="true">
+<iframe class="d" src="maquette-liste.html" title="Aperçu page liste" tabindex="-1" loading="lazy"></iframe>
+<iframe class="m" src="maquette-fiche.html" title="Aperçu fiche mobile" tabindex="-1" loading="lazy"></iframe>
+</div>
+</div></div>
+
+<style>
+.grid3{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(280px,100%),1fr));gap:20px}
+.card{border:1px solid var(--line);border-radius:10px;padding:24px}
+.card h3{margin:0 0 8px;font-size:18px;line-height:1.3}
+.card p{margin:0;color:var(--mute)}
+.num{display:flex;flex-wrap:wrap;gap:12px 48px;margin:0 0 36px}
+.num div{font-size:15px;font-weight:600}.num b{display:block;font-size:clamp(40px,5vw,56px);line-height:1;font-weight:800;letter-spacing:-1px}
+</style>
+<section id="constats"><div class="wrap">
+<h2>Aujourd'hui, un cas est long à créer et pauvre à lire</h2>
+<p class="lead">Ce qu'on a vu en ouvrant l'admin et le site actuel.</p>
+<div class="num"><div><b>87</b>cas dans l'admin</div><div><b>81</b>en ligne sur le site</div><div><b>6</b>brouillons vides</div><div><b>7</b>onglets pour créer un cas</div></div>
+<div class="grid3">
+<div class="card"><h3>La saisie est dispersée</h3><p>Le tiroir de création répartit le cas sur 7 onglets (Général, Header, Problématique, Détails, Solution, Chiffres, Témoignage). On ne voit jamais le cas en entier.</p></div>
+<div class="card"><h3>Du code dans les champs</h3><p>Les champs Solution et Lieux affichent du HTML brut. Une faute de balise casse la page publique.</p></div>
+<div class="card"><h3>Des chiffres sans hiérarchie</h3><p>Trois textes libres. Rien ne dit si « 30 000 » est un résultat pour le client ou un volume distribué, donc on ne sait pas lequel mettre en avant.</p></div>
+<div class="card"><h3>Des témoignages anonymes</h3><p>Pas de champ nom ni fonction : une citation sans signature convainc beaucoup moins un prospect.</p></div>
+<div class="card"><h3>Des cas qui ne répondent à rien</h3><p>Les textes décrivent la campagne, rarement le problème du client ni l'objection qu'un prospect se pose. Les sales ont du mal à s'en servir.</p></div>
+<div class="card"><h3>Aucun garde-fou</h3><p>On peut publier un cas incomplet. Les 6 brouillons vides montrent qu'on crée sans savoir quoi mettre.</p></div>
+</div>
+</div></section>
+
+<style>
+.dec{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(360px,100%),1fr));gap:0 40px;border-top:1px solid var(--line)}
+.dec>div{display:grid;grid-template-columns:12em minmax(0,1fr);gap:16px;padding:16px 0;border-bottom:1px solid var(--line)}
+.dec b{font-size:15px}.dec span{color:var(--mute)}
+@media (max-width:600px){.dec>div{grid-template-columns:1fr;gap:2px}}
+</style>
+<section id="decisions"><div class="wrap">
+<h2>Ce qui est décidé</h2>
+<p class="lead">Les choix tranchés pendant le cadrage. Ils s'appliquent aux maquettes ci-dessous.</p>
+<div class="dec" id="decList"></div>
+</div></section>
+
+<style>
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(230px,100%),1fr));gap:20px;counter-reset:s}
+.steps li{list-style:none;background:var(--soft);border-radius:10px;padding:24px;counter-increment:s}
+.steps li::before{content:counter(s);display:flex;align-items:center;justify-content:center;width:40px;height:40px;border-radius:50%;border:1.5px solid var(--ink);font-weight:800;margin-bottom:14px}
+.steps h3{margin:0 0 6px;font-size:18px}.steps p{margin:0;color:var(--mute);font-size:15px}
+.secs{margin-top:28px;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(220px,100%),1fr));gap:12px}
+.secs div{border:1px solid var(--line);border-radius:10px;padding:16px 18px;font-size:14px}
+.secs b{display:block;font-size:16px;margin-bottom:4px}
+</style>
+<section id="creation"><div class="wrap">
+<h2>Créer un cas : une seule page, dans Use Cases</h2>
+<p class="lead">On part toujours de la section Use Cases de l'ERP, jamais d'une campagne : un cas peut raconter plusieurs campagnes du même client. Aucun bouton n'est ajouté sur les fiches entreprise.</p>
+<ol class="steps" style="padding:0;margin:0">
+<li><h3>Choisir l'entreprise</h3><p>Dans la liste des entreprises de l'ERP, ou « Aucune » pour une saisie libre. Le nom, le logo et le secteur se préremplissent.</p></li>
+<li><h3>Tout reste modifiable</h3><p>Le préremplissage est un point de départ : on peut écraser le nom ou le logo affichés sans toucher à la fiche entreprise.</p></li>
+<li><h3>Remplir avec l'aide des « ? »</h3><p>Chaque champ clé a une bulle d'aide avec un bon exemple et un exemple à éviter. Un compteur guide la longueur du hook et du titre.</p></li>
+<li><h3>Publier quand c'est complet</h3><p>Le bouton Publier reste bloqué tant que le minimum manque. La colonne de droite dit quoi compléter et montre la carte telle qu'elle apparaîtra sur le site.</p></li>
+</ol>
+<div class="secs">
+<div><b>1. Client</b>Entreprise, nom affiché, secteur, logo, villes, année, objectif, dispositifs</div>
+<div><b>2. Accroche</b>Hook (140 signes max) et titre (90 signes max)</div>
+<div><b>3. L'histoire</b>Contexte, problème du client, cible, solution point par point, objection traitée</div>
+<div><b>4. Chiffres</b>Jusqu'à 3 chiffres en valeur, libellé et type, dont un mis en avant</div>
+<div><b>5. Médias</b>Photos légendées, vidéo facultative, carte générée depuis les villes, témoignage signé (nom et fonction)</div>
+<div><b>6. Mise en avant</b>Un seul cas « À la une » sur /use-cases/, si les conditions sont remplies</div>
+</div>
+</div></section>
+
+<style>
+.ch{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:40px;align-items:start}
+.demo{background:var(--block);color:#fff;border-radius:10px;padding:32px}
+.row3{display:grid;grid-template-columns:100px minmax(0,1fr) 110px;gap:10px;padding:12px 0;border-bottom:1px solid #454B50;font-size:15px}
+.row3.h{font-size:12px;font-weight:700;color:#A3AAB0;padding-top:0}
+.row3 b{font-weight:800;font-size:20px}
+.pill{font-size:11px;font-weight:800;font-style:italic;text-transform:uppercase;border-radius:6px;padding:4px 8px;justify-self:start;align-self:center;background:#454B50}
+.pill.r{background:var(--acc);color:#23272A}
+.rule{display:flex;flex-direction:column;gap:12px}
+.rule div{display:flex;gap:16px;align-items:baseline;border-bottom:1px solid var(--line);padding-bottom:12px}
+.rule b{font-size:15px;min-width:6.5em}.rule span{color:var(--mute);font-size:15px}
+@media (max-width:860px){.ch{grid-template-columns:1fr}.row3{grid-template-columns:80px minmax(0,1fr)}.row3 .pill{grid-column:2}}
+</style>
+<section id="chiffres"><div class="wrap">
+<h2>Les chiffres : saisis à la main, rangés par type</h2>
+<p class="lead">Pas de chiffre calculé automatiquement : le marketing saisit ceux qu'on a communiqués au client. Chaque chiffre a trois champs, et c'est le type qui décide lequel s'affiche en grand.</p>
+<div class="ch">
+<div class="demo" role="table" aria-label="Exemple Bagelstein">
+<div class="row3 h" role="row"><span>Valeur</span><span>Libellé</span><span>Type</span></div>
+<div class="row3" role="row"><b>+35 %</b><span>de commandes sur le mois de l'opération</span><span class="pill r">Résultat ★</span></div>
+<div class="row3" role="row"><b>500</b><span>flyers remis chaque jour</span><span class="pill">Volume</span></div>
+<div class="row3" role="row"><b>48 h</b><span>de présence chaque mois</span><span class="pill">Volume</span></div>
+<p style="margin:18px 0 0;font-size:13px;color:#A3AAB0">Exemple : le cas Bagelstein publié sur le site.</p>
+</div>
+<div class="rule">
+<div><b>Résultat</b><span>Ce que la campagne a rapporté au client : ventes, commandes, chiffre d'affaires, abonnés. Toujours en avant s'il existe.</span></div>
+<div><b>Qualité</b><span>Une preuve de sérieux : taux de délivrabilité, couverture d'une ville. En avant s'il n'y a pas de résultat.</span></div>
+<div><b>Volume</b><span>Ce qu'on a fait : flyers, jours, villes. En dernier recours.</span></div>
+<p style="margin:4px 0 0;font-size:15px">L'étoile ★ permet de choisir un autre chiffre à la main. Sur le site, un filtre « Résultats business seulement » ne garde que les cas avec un chiffre Résultat.</p>
+</div>
+</div>
+</div></section>
+
+<style>
+.hooks{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(300px,100%),1fr));gap:20px}
+.hooks div{border-left:1px solid var(--line);padding:4px 0 4px 18px}
+.hooks b{display:block;font-size:13px;text-transform:uppercase;letter-spacing:.2px}
+.hooks q{display:block;font-size:19px;font-weight:600;line-height:1.4;margin:8px 0 6px}
+.hooks span{font-size:13px;color:var(--mute)}
+.parts{margin-top:48px}
+.parts table{width:100%;border-collapse:collapse;font-size:15px}
+.parts th,.parts td{text-align:left;padding:12px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+.parts th{font-size:13px;color:var(--mute);font-weight:600}
+.obj{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+.obj span{border:1px solid var(--line);border-radius:20px;padding:8px 16px;font-size:14px;font-weight:700}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;font-weight:700}}
+</style>
+<section id="redaction"><div class="wrap">
+<h2>Écrire pour les sales : un hook, puis une histoire</h2>
+<p class="lead">Les informations, on les a déjà : pas de questions aux clients. L'enjeu est de bien les écrire. Six formules de hook, chacune avec un cas FFY réel. Ce sont aussi les exemples des bulles « ? » de l'ERP.</p>
+<div class="hooks" id="hookList"></div>
+<div class="parts">
+<h3 style="font-size:22px;margin:0 0 12px">Ce que chaque partie doit dire</h3>
+<div class="scroll"><table class="stack">
+<thead><tr><th>Partie</th><th>La question à laquelle elle répond</th><th>Bon exemple</th></tr></thead>
+<tbody id="partRows"></tbody></table></div>
+<h3 style="font-size:22px;margin:40px 0 0">Les objections qu'un cas peut lever</h3>
+<p style="margin:6px 0 0;color:var(--mute)">Chaque cas en traite une, choisie dans une liste. Liste à faire valider par les sales.</p>
+<div class="obj"><span>Le flyer, ça ne marche plus</span><span>On ne peut pas mesurer les résultats</span><span>Vous ne couvrez pas ma ville</span><span>C'est cher pour ce que c'est</span><span>Mon secteur est particulier</span></div>
+</div>
+</div></section>
+
+<style>
+.road{display:flex;flex-direction:column;border-top:1px solid var(--line)}
+.road>div{display:grid;grid-template-columns:150px 40px minmax(0,1fr);gap:16px;padding:22px 0;border-bottom:1px solid var(--line);align-items:start}
+.road .when{font-weight:700;font-size:14px;padding-top:6px}
+.road .dot{width:28px;height:28px;border-radius:50%;border:1.5px solid var(--ink);margin-top:2px}
+.road .done .dot{background:var(--ink)}
+.road .now .dot{background:var(--acc);border-color:var(--acc)}
+.road h3{margin:0 0 4px;font-size:19px}.road p{margin:0;color:var(--mute);font-size:15px}
+.road .st{display:inline-block;margin-left:8px;font-size:11px;font-weight:800;font-style:italic;text-transform:uppercase;border-radius:6px;padding:3px 8px;background:var(--soft);vertical-align:middle}
+.road .now .st{background:var(--block);color:var(--acc)}
+@media(max-width:640px){.road>div{grid-template-columns:28px minmax(0,1fr)}.road .when{grid-column:2;grid-row:1;padding:0}.road .dot{grid-row:1/3}.road .txt{grid-column:2}}
+.open{margin-top:40px;background:var(--soft);border-radius:10px;padding:28px}
+.open h3{margin:0 0 12px;font-size:20px}.open ul{margin:0;padding-left:20px}.open li{margin:6px 0}
+</style>
+<section id="plan"><div class="wrap">
+<h2>Plan d'action</h2>
+<p class="lead">Le développement démarre début janvier / février 2027. D'ici là, on prépare le contenu pour que les premiers cas soient prêts le jour où l'écran sort.</p>
+<div class="road" id="road"></div>
+<div class="open">
+<h3>Tranché le 18 décembre</h3>
+<ul>
+<li>Nombre de clients : on garde « 500+ », comme sur l'accueil.</li>
+<li>Photo de couverture : obligatoire. Un cas a donc 15 champs obligatoires pour être publié.</li>
+<li>Charte : le logo est repris du site (version vectorisée, noir et blanc). Les deux sites utilisent Work Sans ; Mango Grotesque n'est chargée ni sur le site ni sur l'admin, les maquettes restent donc en Work Sans comme le site actuel.</li>
+</ul>
+</div>
+</div></section>
+
+<style>
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:20px}
+.tabs button{font:inherit;font-size:15px;font-weight:700;border:1px solid var(--line);border-radius:20px;padding:10px 20px;min-height:44px;background:transparent;color:var(--ink);cursor:pointer}
+.tabs button[aria-selected=true]{background:var(--ink);color:var(--bg)}
+.stage{display:grid;grid-template-columns:minmax(0,1fr) 410px;gap:24px;align-items:start}
+.stage.one{grid-template-columns:minmax(0,1fr)}
+.frame{border:1px solid var(--line);border-radius:10px;overflow:hidden;background:#fff}
+.bar{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 14px;border-bottom:1px solid var(--line);font-size:13px;font-weight:600;background:var(--soft);color:var(--ink)}
+.bar a{font-weight:700}
+.frame iframe{display:block;width:100%;height:760px;border:0}
+.phone{width:410px;border:10px solid #111;border-radius:40px;overflow:hidden;background:#fff}
+.phone iframe{display:block;width:390px;height:760px;border:0}
+.cap{margin:12px 0 0;font-size:14px;color:var(--mute)}
+@media (max-width:1100px){.stage{grid-template-columns:1fr}.phone{margin:0 auto}}
+@media (max-width:440px){.phone{width:100%;border-width:6px}.phone iframe{width:100%}}
+</style>
+<section id="maquettes"><div class="wrap">
+<h2>Les maquettes</h2>
+<p class="lead">Toutes cliquables. Le site reprend le design actuel de flyingforyou.fr ; l'admin reprend les couleurs de l'ERP, en mode sombre et clair (bouton soleil / lune en bas du menu).</p>
+<div class="tabs" role="tablist" aria-label="Maquettes">
+<button type="button" role="tab" id="t-liste" aria-selected="true" data-m="liste">Page /use-cases/</button>
+<button type="button" role="tab" id="t-fiche" aria-selected="false" data-m="fiche">Fiche cas client</button>
+<button type="button" role="tab" id="t-admin" aria-selected="false" data-m="admin">Admin · Use Cases</button>
+</div>
+<div class="stage" id="stage" role="tabpanel" aria-labelledby="t-liste">
+<div><div class="frame"><div class="bar"><span id="barTitle">Ordinateur</span><a id="openLink" href="maquette-liste.html">Ouvrir en plein écran →</a></div><iframe id="fDesk" src="maquette-liste.html" title="Maquette ordinateur"></iframe></div><p class="cap" id="cap"></p></div>
+<div id="phoneWrap"><div class="phone"><iframe id="fPhone" src="maquette-liste.html" title="Maquette mobile"></iframe></div><p class="cap" style="text-align:center">Même page à 390 px</p></div>
+</div>
+<p style="margin:28px 0 0;font-size:15px">Les fichiers de travail restent sur <a href="https://claude.ai/artifact/8nWpEunSzkr4xCckACBB4b">la planche de design</a> (avec la V1 et la V2 écartée) et le détail des règles dans <a href="https://claude.ai/artifact/XC8BvVL564FFzVJ8VTvNzK">la note de cadrage</a>.</p>
+</div></section>
+
+<style>
+footer{margin-top:96px;background:var(--block);color:#fff;padding:40px 0}
+footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:16px;font-size:14px;font-weight:600}
+</style>
+<footer><div class="wrap"><span style="display:flex;align-items:center;gap:16px;color:#fff"><svg role="img" aria-label="Flying For You" viewBox="0 0 87 70" fill="none" style="display:block;height:40px;width:auto"><path fill="#00FFDA" d="M72.542 40.289c-1.117.363-2.31.363-3.458.584-.895.174-1.918.396-2.639.97-.346.274-.556.693-.417 1.127.157.492.958.283.799-.214-.007-.019-.027-.115-.019-.053.01.066.007-.034.002-.05.01.052.005.068.005-.004s-.023.029.003-.012q.025-.04.052-.08c.03-.047-.05.055-.012.014l.03-.032q.038-.038.08-.075l.036-.032c.08-.07-.041.027.011-.008.344-.235.637-.34 1.021-.461.423-.134.855-.235 1.291-.318q.308-.058.618-.107l.136-.019.057-.008c.064-.01-.067.008-.004 0q.113-.014.226-.026c.81-.086 1.627-.168 2.404-.422.502-.164.287-.94-.222-.774"/><path fill="#00FFDA" d="M75.132 23.889c-.782 2.392-.623 4.924-.395 7.387.117 1.249.249 2.497.285 3.752.03 1.007 0 2.027-.306 2.998-.15.477-.373.948-.703 1.333-.388.455-.895.767-1.466.961-.21.072-.352.275-.29.495.056.198.298.354.51.281 1.104-.376 1.979-1.099 2.466-2.138.45-.956.602-2.014.625-3.056.056-2.547-.446-5.07-.48-7.614-.02-1.417.11-2.83.553-4.186.162-.493-.638-.705-.8-.213"/><path fill="currentColor" d="M40.32 26.344c1.925 0 3.395 1.667 3.095 3.512l-.06.366c-.24 1.476-1.552 2.564-3.095 2.564-1.926 0-3.396-1.668-3.096-3.512l.06-.366c.242-1.477 1.554-2.564 3.095-2.564M36.965 34.297h6.345l-4.246 26.158H32.72z"/><path stroke="#00FFDA" stroke-miterlimit="10" stroke-width=".815" d="M85.308 12.933c.934-5.765-1.98-10.998-6.507-11.688-4.528-.69-8.956 3.425-9.89 9.19-.935 5.766 1.978 11 6.507 11.689 4.528.69 8.956-3.425 9.89-9.19Z"/><path fill="#00FFDA" d="m75.928 22.047-2.02 1.42a.312.312 0 0 0 .116.562l2.456.563c.258.06.479-.193.374-.43z"/><path fill="currentColor" d="M3.39 39.49H1.895l.849-5.173h1.496l.698-4.303c.898-5.463 2.693-5.85 9.573-5.85l-.848 5.174c-2.095 0-2.294.192-2.493 1.402l-.598 3.578h1.596l-.848 5.174H9.723l-3.44 20.933H0zM15.661 24.164h6.332L16.06 60.422H9.727zM15.258 69.997l.848-5.172c3.49 0 3.99-.725 4.19-3.964l.648-26.54h6.682L25.48 52.11h.298l3.641-17.79h6.682l-8.528 28.425c-1.695 5.414-3.192 7.25-12.316 7.25M48.168 60.408l3.291-20.207c.2-1.016 0-1.451-.548-1.451-.549 0-.998.532-1.147 1.644l-3.291 20.014H40.14l4.288-26.105h4.987l.3 2.707h.199c1.097-2.175 2.842-3.432 4.686-3.432 2.693 0 3.84 2.707 3.041 7.542L54.5 60.41h-6.332zM71.713 51.098c-.797 4.834-3.79 7.541-8.377 7.541H61.89c-.648 0-.948.193-.997.629-.1.483.149.628.697.628h3.79c2.942 0 4.637 1.547 4.089 4.786C68.869 68.26 66.177 70 61.289 70h-.35c-4.238 0-6.43-1.16-6.083-3.239.249-1.595 1.795-2.271 5.086-2.32l.05-.192c-3.041-.049-4.438-.92-4.138-2.804.3-1.692 1.795-2.949 4.138-3.336v-.193c-2.244-.967-3.142-3.335-2.594-6.817l1.497-9.089c.697-4.35 3.241-7.058 6.83-7.397 1.448-.193 1.845-.628 1.996-1.499l.298-1.934h5.337l-.15 1.015c-.199 1.257-.797 2.32-4.138 2.32l-.05.193c3.391.58 4.838 3.143 4.188 7.3zM60.345 64.973c-.05.484.199.677.948.677h2.144c.748 0 1.048-.193 1.097-.677.1-.483-.149-.724-.898-.724h-2.095c-.749-.002-1.097.24-1.196.724m6.082-25.284c-.599 0-.898.387-1.048 1.402l-1.794 10.926c-.2 1.015 0 1.45.598 1.45s.898-.387 1.097-1.45l1.795-10.926c.15-1.015-.048-1.402-.648-1.402"/><path stroke="#00FFDA" stroke-miterlimit="10" stroke-width=".652" d="M66.258 42.82c.013.124.74 2.426 2.55 3.268 1.787.832 4.024-.042 4.67-1.266.264-.496.135-1.346-.495-1.449"/><path fill="currentColor" d="M33.388 65.953v-2.557h-.459v-.611h.46v-.502q0-.36.191-.552.194-.192.552-.192.189 0 .348.037.16.037.31.118v.57a2 2 0 0 0-.242-.084.9.9 0 0 0-.211-.027q-.13 0-.192.062-.062.06-.062.201v.369h.706v.61h-.706v2.558zm3.12.075q-.663 0-1.045-.444-.381-.443-.381-1.212 0-.51.173-.883.174-.372.493-.574.322-.204.76-.204.44 0 .759.201.32.2.493.574.174.372.174.883t-.174.883q-.174.373-.493.574a1.4 1.4 0 0 1-.76.202m0-.66q.344 0 .536-.264.192-.263.192-.735 0-.474-.195-.738a.62.62 0 0 0-.533-.263.63.63 0 0 0-.537.266q-.192.264-.192.738 0 .468.192.732a.63.63 0 0 0 .537.263m2.192.585v-3.168h.695v.366a.73.73 0 0 1 .279-.323.77.77 0 0 1 .415-.117q.32 0 .54.207l-.097.642a.8.8 0 0 0-.235-.133.8.8 0 0 0-.26-.04.58.58 0 0 0-.565.38 1.1 1.1 0 0 0-.077.435v1.751zm4.432 1.203.48-1.265-1.18-3.106h.71l.722 1.953a2 2 0 0 1 .099.304q.025-.081.05-.155l.05-.15.728-1.952h.716l-1.662 4.37zm4.244-1.129q-.663 0-1.045-.443t-.381-1.212q0-.51.173-.883.174-.372.493-.574.322-.204.76-.204.44 0 .76.201.318.2.492.574.174.372.174.883t-.174.883q-.174.373-.493.574a1.4 1.4 0 0 1-.76.202m0-.66q.344 0 .536-.263t.192-.735q0-.474-.195-.738a.62.62 0 0 0-.533-.263.63.63 0 0 0-.537.266q-.192.264-.192.738 0 .468.192.732.196.263.537.263m3.335.66q-.549 0-.837-.334-.288-.335-.288-.98v-1.928h.694v1.792q0 .403.149.598.151.192.456.192.33 0 .492-.192.162-.195.162-.586v-1.804h.697v3.168h-.697v-.297a.9.9 0 0 1-.354.278 1.1 1.1 0 0 1-.474.094"/></svg></span><span>Refonte des cas clients · Flying For You</span><span>Contenus des cas : textes publiés sur flyingforyou.fr. Pourcentages de complétude : exemples.</span></div></footer>
+
+<script>
+{
+const $ = id => document.getElementById(id);
+const decisions = [
+  ['Point d\'entrée','Création uniquement depuis la section Use Cases de l\'ERP. Pas depuis une campagne, pas de bouton sur les fiches entreprise.'],
+  ['Entreprise','Rattachement facultatif. Il préremplit nom, logo et secteur, que l\'on peut toujours écraser.'],
+  ['Campagnes','Aucun lien entre un cas et les campagnes de l\'ERP.'],
+  ['Chiffres','Saisis à la main, jamais calculés. Trois champs : valeur, libellé, type.'],
+  ['Accroche','Un hook obligatoire en plus du titre.'],
+  ['Contenu','Pas de questions aux clients : on écrit à partir de ce qu\'on sait déjà.'],
+  ['Qui fait quoi','Le marketing rédige, relit et publie.'],
+  ['Aide à la saisie','Un « ? » sur les champs clés avec de bons exemples.'],
+  ['Carte','Générée automatiquement à partir des villes du cas.'],
+  ['Adresse','On garde /use-cases/.'],
+  ['Cas existants','Les 87 cas sont réécrits au nouveau format.'],
+  ['PDF par secteur','Intégré au projet, à la toute fin.'],
+  ['Nombre de clients','« 500+ » partout, comme sur l\'accueil.'],
+  ['Photo de couverture','Obligatoire : 15 champs à remplir pour publier.']
+];
+$('decList').innerHTML = decisions.map(([a, b]) => `<div><b>${a}</b><span>${b}</span></div>`).join('');
+const hooks = [
+  ['Avant / après','Personne ne connaissait le restaurant. Un mois plus tard, les commandes avaient bondi de 35 %.','Bagelstein'],
+  ['Petit effort, gros résultat','Une seule journée de vélo publicitaire à Lyon. Les ventes en ligne ont suivi.','Victoria'],
+  ['Le paradoxe','Un site 100 % en ligne qui gagne des ventes en collant des affiches dans la rue.','The Bradery'],
+  ['La question du prospect','Peut-on lancer des restaurants dans neuf villes en une seule campagne ?','Pokawa'],
+  ['La preuve de fiabilité','Chaque mois, 30 000 journaux municipaux arrivent dans la bonne boîte aux lettres.','Cergy'],
+  ['La parole du client','Notre précédent jeu concours avait à peine dépassé les 1 000 participations.','Vitamin Well']
+];
+$('hookList').innerHTML = hooks.map(([a, b, c]) => `<div><b>${a}</b><q>${b}</q><span>Cas ${c}</span></div>`).join('');
+const parts = [
+  ['Hook','Pourquoi lire ce cas ?','Personne ne connaissait le restaurant. Un mois plus tard…'],
+  ['Titre','Quel résultat, pour qui, où ?','+35 % de commandes en un mois pour l\'ouverture de Bagelstein à Boulogne'],
+  ['Contexte','Le prospect se reconnaît-il ?','Une enseigne de 90 restaurants ouvre dans un quartier qui ne la connaît pas.'],
+  ['Problème','Qu\'est-ce que le client voulait régler, dit avec ses mots ?','Comment remplir un nouveau restaurant dès le premier mois ?'],
+  ['Solution','Qu\'a-t-on fait, et pourquoi ce choix ?','À l\'heure du déjeuner, quand les salariés choisissent où manger.'],
+  ['Chiffres','Qu\'est-ce que ça a rapporté ?','+35 % de commandes, 500 flyers par jour, 48 h par mois'],
+  ['Témoignage','Qui le dit, à part nous ?','Une citation signée d\'un nom et d\'une fonction']
+];
+$('partRows').innerHTML = parts.map(r => `<tr><td data-l="Partie"><b>${r[0]}</b></td><td data-l="Question">${r[1]}</td><td data-l="Exemple">${r[2]}</td></tr>`).join('');
+const road = [
+  ['Décembre 2026','Cadrage','Note de cadrage écrite et relue, décisions prises.','done','Fait'],
+  ['Décembre 2026','Maquettes site et admin','Page liste, fiche cas, écran de création, en responsive et en mode clair / sombre.','now','En cours'],
+  ['Avant le dev','Objections et 5 cas pilotes','Faire valider la liste des objections par les sales, puis réécrire 5 cas avec le guide pour tester les champs et les maquettes sur du vrai contenu.','',''],
+  ['Avant le dev','Tickets dev','Rédigés en dernier, une fois maquettes et cas pilotes validés.','',''],
+  ['Janv. / févr. 2027','Développement','Nouvel écran Use Cases dans l\'ERP et nouvelles pages /use-cases/ sur le site.','',''],
+  ['Après la mise en ligne','Reprise des 87 cas','Réécriture par lots au nouveau format, en commençant par les cas avec un chiffre Résultat.','',''],
+  ['Fin de projet','PDF de cas par secteur','Le lead magnet proposé en bas de la page : 3 cas clients du secteur du prospect.','','']
+];
+$('road').innerHTML = road.map(([w, h, p, cls, st]) => `<div class="${cls}"><span class="when">${w}</span><span class="dot" aria-hidden="true"></span><div class="txt"><h3>${h}${st ? `<span class="st">${st}</span>` : ''}</h3><p>${p}</p></div></div>`).join('');
+const M = {
+  liste: { src:'maquette-liste.html', phone:true, cap:'Bloc « Comment lire nos cas clients » sous le titre, filtres par type de campagne et « Résultats business seulement » cliquables. Cas à la une, puis cartes avec le chiffre mis en avant et son type.' },
+  fiche: { src:'maquette-fiche.html', phone:true, cap:'Le cas Bagelstein : chiffres en tête, vidéo (masquée si absente), l\'histoire en quatre temps, photos légendées, carte générée depuis la ville, témoignage, cas similaires. Un encart de contact apparaît après la moitié de la page.' },
+  admin: { src:'maquette-admin.html', phone:false, cap:'Cliquez sur « + Ajouter un use case » ou « Modifier » sur Bagelstein. Essayez « Publier » sur un cas vide, les « ? », l\'étoile des chiffres et le mode clair.' }
+};
+function show(k) {
+  const m = M[k];
+  document.querySelectorAll('[data-m]').forEach(b => b.setAttribute('aria-selected', b.dataset.m === k));
+  $('stage').setAttribute('aria-labelledby', 't-' + k);
+  $('fDesk').src = m.src; $('openLink').href = m.src; $('cap').textContent = m.cap;
+  $('phoneWrap').hidden = !m.phone; $('stage').classList.toggle('one', !m.phone);
+  if (m.phone) $('fPhone').src = m.src;
+  $('barTitle').textContent = m.phone ? 'Ordinateur' : 'Admin ERP · ordinateur';
+}
+document.querySelector('.tabs').addEventListener('click', e => { const b = e.target.closest('[data-m]'); if (b) show(b.dataset.m); });
+document.querySelector('.tabs').addEventListener('keydown', e => {
+  if (!['ArrowRight','ArrowLeft'].includes(e.key)) return;
+  const ks = Object.keys(M), cur = ks.findIndex(k => document.querySelector(`[data-m="${k}"]`).getAttribute('aria-selected') === 'true');
+  const n = ks[(cur + (e.key === 'ArrowRight' ? 1 : ks.length - 1)) % ks.length]; show(n); document.querySelector(`[data-m="${n}"]`).focus();
+});
+show('liste');
+}
+</script>
+</body>
+</html>
